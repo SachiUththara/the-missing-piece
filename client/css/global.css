@@ -1,0 +1,11 @@
+:root {
+  --bg: #0d0b1f;
+  --text: #ece8ff;
+  --gold: #f5c451;
+  --font: "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+body { margin: 0; font-family: var(--font); color: var(--text); background: var(--bg); }
+.site-header { display: flex; align-items: center; gap: 12px; max-width: 720px; margin: 0 auto; padding: 20px 16px; }
+.site-header h1 { margin: 0; color: var(--gold); font-family: Georgia, serif; }
+.page { max-width: 720px; margin: 0 auto; padding: 0 16px; }
