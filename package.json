@@ -1,0 +1,24 @@
+{
+  "name": "the-missing-piece",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SachiUththara/the-missing-piece.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SachiUththara/the-missing-piece/issues"
+  },
+  "homepage": "https://github.com/SachiUththara/the-missing-piece#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
