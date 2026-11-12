@@ -1,0 +1,57 @@
+<!-- Provides the login and registration page for The Missing Piece, including user input fields and authentication controls. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · The Missing Piece</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script type="module" src="js/login.js"></script>
+</head>
+<body>
+  <main class="auth">
+    <div class="auth-brand">
+      <img src="assets/icon.svg" alt="" width="64" height="64">
+      <h1>The Missing Piece</h1>
+      <p class="tagline">Your puzzle adventure begins here</p>
+    </div>
+
+    <section class="auth-card" aria-labelledby="auth-title">
+      <h2 id="auth-title">Welcome back, Explorer!</h2>
+
+      <form id="auth-form" autocomplete="on">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required
+               minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+"
+               title="3-20 letters, numbers or underscores">
+
+        <div id="display-name-field" hidden>
+          <label for="display-name">Display name <span class="optional">(optional)</span></label>
+          <input id="display-name" name="displayName" maxlength="30" placeholder="e.g. Explorer Nova">
+        </div>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password"
+               required minlength="8" maxlength="128">
+        <p class="field-hint" id="password-hint" hidden>At least 8 characters.</p>
+
+        <p class="auth-error" id="auth-error" role="alert"></p>
+
+        <button type="submit" id="auth-submit">Enter the Kingdom</button>
+      </form>
+
+      <p class="auth-switch">
+        <span id="switch-text">New explorer?</span>
+        <button type="button" class="link-button" id="mode-toggle">Create an account</button>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Puzzles from the <a href="https://marcconrad.com/uob/banana/doc.php" target="_blank" rel="noopener">Banana API</a>
+    by Marc Conrad, University of Bedfordshire. CIS046-3 Software for Enterprise.
+  </footer>
+</body>
+</html>
