@@ -1,0 +1,86 @@
+<!-- Displays the results of a completed round, including the final score, achievements, unlocked kingdoms, and a breakdown of each puzzle. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results · The Missing Piece</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/results.js"></script>
+</head>
+<body>
+  <header class="site-header wide">
+    <a class="brand" href="/" title="Back to the dashboard">
+      <img src="assets/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>The Missing Piece</h1>
+        <p class="tagline">Every puzzle hides a missing piece.</p>
+      </div>
+    </a>
+    <div class="player-bar" id="player-bar" hidden>
+      <span class="player-chip">Playing as <strong id="player-name"></strong></span>
+      <a class="logout-button" href="/leaderboard.html">🏆 Leaderboard</a>
+      <button type="button" class="logout-button" id="logout-button">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="result-hero" id="result-hero" aria-live="polite">
+      <img class="result-image" id="result-image" alt="" width="640" height="400" hidden>
+      <p class="result-icon" id="result-icon" aria-hidden="true">✦</p>
+      <p class="eyebrow" id="result-kingdom">Loading results…</p>
+      <h2 id="result-title">&nbsp;</h2>
+      <p id="result-message"></p>
+      <p class="result-crystal" id="result-crystal" hidden></p>
+      <figure class="quote" id="result-quote" hidden></figure>
+    </section>
+
+    <section class="unlock-banner" id="unlock-banner" hidden aria-live="polite">
+      <span class="unlock-icon" aria-hidden="true">🔓</span>
+      <div>
+        <h2 id="unlock-title"></h2>
+        <p>A new kingdom is open. Choose it on the dashboard or below.</p>
+      </div>
+      <button type="button" class="primary-button" id="play-unlocked">Enter now →</button>
+    </section>
+
+    <section class="earned" id="earned" hidden aria-labelledby="earned-title">
+      <h2 class="section-title" id="earned-title">Achievements earned this round</h2>
+      <ul class="badge-grid" id="earned-list"></ul>
+    </section>
+
+    <dl class="stat-row" aria-label="Round summary">
+      <div><dt>Missing pieces found</dt><dd id="result-correct">–</dd></div>
+      <div><dt>Round score</dt><dd id="result-score">–</dd></div>
+      <div><dt>XP earned</dt><dd id="result-xp">–</dd></div>
+      <div><dt>Lives left</dt><dd id="result-lives">–</dd></div>
+    </dl>
+
+    <section aria-labelledby="breakdown-title">
+      <h2 class="section-title" id="breakdown-title">Puzzle by puzzle</h2>
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Your answer</th><th scope="col">Missing piece</th><th scope="col">Result</th><th scope="col">Time</th><th scope="col">Points</th></tr>
+          </thead>
+          <tbody id="result-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="page-error" id="results-error" role="alert"></p>
+
+    <div class="actions">
+      <a class="ghost-button" href="/">Back to dashboard</a>
+      <button type="button" class="primary-button" id="play-again">Play this kingdom again</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Puzzles from the <a href="https://marcconrad.com/uob/banana/doc.php" target="_blank" rel="noopener">Banana API</a>
+    by Marc Conrad, University of Bedfordshire. CIS046-3 Software for Enterprise.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,363 @@
+.game {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.kingdom-banner {
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, rgba(74, 222, 128, 0.12), rgba(166, 108, 255, 0.12)),
+    var(--bg-raised);
+}
+
+.kingdom-banner p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.hud div {
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.hud dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.hud dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud dd.bump {
+  animation: bump 0.4s ease;
+}
+
+.puzzle-card {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 0 40px rgba(166, 108, 255, 0.15);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.puzzle-card.correct {
+  animation: glow-correct 0.9s ease;
+}
+
+.puzzle-card.wrong {
+  animation: shake 0.45s ease;
+}
+
+.puzzle-frame {
+  position: relative;
+  min-height: 220px;
+  border-radius: 12px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.puzzle-frame img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--bg-raised);
+  color: var(--text-muted);
+}
+
+.loading[hidden] {
+  display: none;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--gold);
+  animation: spin 0.8s linear infinite;
+}
+
+.source-badge {
+  margin: 0;
+  justify-self: start;
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.source-badge.live {
+  color: var(--success);
+  border-color: rgba(74, 222, 128, 0.4);
+}
+
+.answer-form label {
+  display: block;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.answer-row {
+  display: flex;
+  gap: 10px;
+}
+
+.answer-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font-size: 1.4rem;
+  text-align: center;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.answer-row input:focus {
+  border-color: var(--purple);
+  outline: none;
+}
+
+.answer-row button,
+.next-button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  color: #1b1236;
+  background: linear-gradient(135deg, var(--gold), #e6a93a);
+}
+
+.answer-row button:disabled,
+.answer-row input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.next-button {
+  background: linear-gradient(135deg, var(--purple), #7c4ddb);
+  color: #fff;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.next-button[hidden] {
+  display: none;
+}
+
+
+.lives {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.heart {
+  color: #f472b6;
+  text-shadow: 0 0 10px rgba(244, 114, 182, 0.6);
+}
+
+.heart.empty {
+  color: var(--border);
+  text-shadow: none;
+}
+
+.lives.lost-life {
+  animation: shake 0.45s ease;
+}
+
+#hud-timer.urgent {
+  color: var(--danger);
+  animation: bump 1s ease infinite;
+}
+
+.timer-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.timer-bar[hidden] {
+  display: none;
+}
+
+.timer-bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #7dd3fc, var(--purple));
+  transition: width 0.25s linear;
+}
+
+.timer-bar.urgent span {
+  background: linear-gradient(90deg, var(--danger), #fb923c);
+}
+
+.round-over {
+  display: block;
+  margin-top: 6px;
+  color: var(--gold);
+}
+
+.feedback {
+  margin: 0;
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+.feedback.success {
+  color: var(--success);
+}
+
+.feedback.error {
+  color: var(--danger);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bump {
+  50% { transform: scale(1.25); }
+}
+
+@keyframes shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes glow-correct {
+  50% { box-shadow: 0 0 50px rgba(74, 222, 128, 0.55); }
+}
+
+@media (max-width: 480px) {
+  .hud {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .answer-row {
+    flex-direction: column;
+  }
+}
+
+.unlock-note {
+  display: block;
+  margin-top: 6px;
+  color: #7dd3fc;
+}
+
+
+.tier-pill {
+  display: inline-block;
+  margin-top: 10px !important;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text) !important;
+}
+
+.tier-pill[hidden] {
+  display: none;
+}
+
+.tier-advanced { border-color: #7dd3fc; }
+.tier-supportive { border-color: var(--success); }
+
+.hint-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hint-row[hidden],
+.hint-row button[hidden] {
+  display: none;
+}
+
+.hint-text {
+  margin: 0;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+
+.answer-form .gamble-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--gold);
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.answer-form .gamble-row[hidden] {
+  display: none;
+}
+
+.gamble-row input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--gold);
+  flex: none;
+}
+
+.gamble-row:has(input:checked) {
+  border-style: solid;
+  color: var(--text);
+  background: rgba(245, 196, 81, 0.08);
+}

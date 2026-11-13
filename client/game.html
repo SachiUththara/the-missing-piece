@@ -1,0 +1,89 @@
+<!-- Displays the main game page, including the current kingdom, puzzle, timer, lives, score, answer form, hints, and navigation options. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Round · The Missing Piece</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script type="module" src="js/game.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" title="Back to the dashboard">
+      <img src="assets/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>The Missing Piece</h1>
+        <p class="tagline">Every puzzle hides a missing piece.</p>
+      </div>
+    </a>
+    <div class="player-bar" id="player-bar" hidden>
+      <span class="player-chip">Playing as <strong id="player-name"></strong></span>
+      <button type="button" class="logout-button" id="sound-toggle" aria-pressed="true" hidden>🔊 Sound on</button>
+      <button type="button" class="logout-button" id="logout-button">Log out</button>
+    </div>
+  </header>
+
+  <main class="game">
+    <section class="kingdom-banner" id="kingdom-banner" aria-label="Current kingdom">
+      <p class="eyebrow" id="kingdom-eyebrow">Loading round…</p>
+      <h2 id="kingdom-name">&nbsp;</h2>
+      <p id="kingdom-rules"></p>
+      <p class="tier-pill" id="tier-pill" hidden></p>
+    </section>
+
+    <dl class="hud" aria-label="Round progress">
+      <div><dt>Puzzle</dt><dd id="hud-question">–</dd></div>
+      <div><dt>Lives</dt><dd id="hud-lives" class="lives" aria-live="polite">–</dd></div>
+      <div><dt>Round score</dt><dd id="hud-score">0</dd></div>
+      <div><dt>Time</dt><dd id="hud-timer">–</dd></div>
+    </dl>
+
+    <div class="timer-bar" id="timer-bar" hidden aria-hidden="true"><span id="timer-fill"></span></div>
+
+    <section class="puzzle-card" id="puzzle-card" aria-label="Puzzle">
+      <div class="puzzle-frame">
+        <img id="puzzle-image" alt="Banana puzzle: find the value of the missing piece" hidden>
+        <div class="loading" id="puzzle-loading" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Summoning a puzzle&hellip;</span>
+        </div>
+      </div>
+      <p class="source-badge" id="puzzle-source" hidden></p>
+
+      <form class="answer-form" id="answer-form" autocomplete="off" novalidate>
+        <label for="answer">What number is the missing piece?</label>
+        <p class="hint" id="answer-hint">Every 🍌 in the puzzle hides the same digit.</p>
+        <div class="answer-row">
+          <input id="answer" name="answer" inputmode="numeric" pattern="[0-9]*" maxlength="3"
+                 placeholder="?" aria-describedby="answer-hint" required disabled>
+          <button type="submit" id="submit-answer" disabled>Submit answer</button>
+        </div>
+        <label class="gamble-row" id="gamble-row" hidden>
+          <input type="checkbox" id="gamble" name="gamble">
+          <span>🎲 <strong>Gamble this puzzle:</strong> <span id="gamble-text"></span></span>
+        </label>
+      </form>
+
+      <div class="hint-row" id="hint-row" hidden>
+        <button type="button" class="ghost-button" id="hint-button">💡 Hint (correct answer then scores 50)</button>
+        <p class="hint-text" id="hint-text" role="status" aria-live="polite"></p>
+      </div>
+
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <a class="ghost-button" href="/">Dashboard</a>
+        <button type="button" class="next-button" id="next-puzzle" hidden>Next puzzle &rarr;</button>
+        <a class="next-button" id="see-results" href="#" hidden>See results &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Puzzles from the <a href="https://marcconrad.com/uob/banana/doc.php" target="_blank" rel="noopener">Banana API</a>
+    by Marc Conrad, University of Bedfordshire. CIS046-3 Software for Enterprise.
+  </footer>
+</body>
+</html>
