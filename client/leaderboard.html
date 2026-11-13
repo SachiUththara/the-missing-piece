@@ -1,0 +1,55 @@
+<!-- Displays the player leaderboard page with rankings, levels, points, restored kingdoms, achievements, and player account navigation. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard · The Missing Piece</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/leaderboard.js"></script>
+</head>
+<body>
+  <header class="site-header wide">
+    <a class="brand" href="/" title="Back to the dashboard">
+      <img src="assets/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>The Missing Piece</h1>
+        <p class="tagline">Every puzzle hides a missing piece.</p>
+      </div>
+    </a>
+    <div class="player-bar" id="player-bar" hidden>
+      <span class="player-chip">Playing as <strong id="player-name"></strong></span>
+      <a class="logout-button" href="/">Dashboard</a>
+      <button type="button" class="logout-button" id="logout-button">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="result-hero" aria-labelledby="board-title">
+      <p class="result-icon" aria-hidden="true">🏆</p>
+      <p class="eyebrow">Hall of the Restorers</p>
+      <h2 id="board-title">Leaderboard</h2>
+      <p id="your-rank">Loading…</p>
+    </section>
+
+    <div class="table-wrap">
+      <table class="results-table leaderboard-table">
+        <thead>
+          <tr><th scope="col">Rank</th><th scope="col">Explorer</th><th scope="col">Level</th><th scope="col">Points</th><th scope="col">Kingdoms restored</th><th scope="col">Achievements</th></tr>
+        </thead>
+        <tbody id="board-rows"></tbody>
+      </table>
+    </div>
+    <p class="empty-note" id="board-empty" hidden>Nobody has scored yet. Be the first!</p>
+    <p class="section-subtitle">Points are awarded only by the server when it validates an answer, so every point here is earned in play.</p>
+    <p class="page-error" id="board-error" role="alert"></p>
+  </main>
+
+  <footer class="site-footer">
+    Puzzles from the <a href="https://marcconrad.com/uob/banana/doc.php" target="_blank" rel="noopener">Banana API</a>
+    by Marc Conrad, University of Bedfordshire. CIS046-3 Software for Enterprise.
+  </footer>
+</body>
+</html>
