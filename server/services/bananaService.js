@@ -1,3 +1,4 @@
+// Handles communication with the Banana API, including puzzle validation,
 import { config } from "../config.js";
 
 export class BananaApiError extends Error {
@@ -34,7 +35,6 @@ export function parseBananaResponse(body) {
 }
 
 // Requests a new puzzle from the live Banana API.
-// `fetchImpl` is injectable so tests can run without the network.
 export async function fetchBananaPuzzle({
   fetchImpl = fetch,
   url = config.bananaApiUrl,

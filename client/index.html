@@ -1,19 +1,80 @@
+<!-- Main dashboard page displaying player statistics, kingdom selection,
+     achievements, ongoing games, recent rounds, and motivational quotes. -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Missing Piece</title>
+  <meta name="description" content="Find the missing piece in each puzzle to restore the lost kingdoms.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/dashboard.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <img src="assets/icon.svg" alt="" width="40" height="40">
-    <h1>The Missing Piece</h1>
+  <header class="site-header wide">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>The Missing Piece</h1>
+        <p class="tagline">Every puzzle hides a missing piece.</p>
+      </div>
+    </div>
+    <div class="player-bar" id="player-bar" hidden>
+      <span class="player-chip">Playing as <strong id="player-name"></strong></span>
+      <a class="logout-button" href="/leaderboard.html">🏆 Leaderboard</a>
+      <button type="button" class="logout-button" id="sound-toggle" aria-pressed="true" hidden>🔊 Sound on</button>
+      <button type="button" class="logout-button" id="logout-button">Log out</button>
+    </div>
   </header>
+
   <main class="page">
-    <p>Every puzzle hides a missing piece. The adventure starts soon.</p>
+    <section class="welcome-card" aria-labelledby="welcome-name">
+      <p class="eyebrow">Welcome back</p>
+      <h2 id="welcome-name">Explorer</h2>
+      <dl class="stat-row">
+        <div><dt>Level</dt><dd id="stat-level">1</dd></div>
+        <div><dt>Total points</dt><dd id="stat-points">0</dd></div>
+        <div><dt>Total XP</dt><dd id="stat-xp">0</dd></div>
+        <div><dt>Rounds played</dt><dd id="stat-played">0</dd></div>
+        <div><dt>Kingdoms restored</dt><dd id="stat-restored">0</dd></div>
+        <div><dt>Best round</dt><dd id="stat-best">0</dd></div>
+      </dl>
+      <figure class="quote" id="welcome-quote" hidden></figure>
+    </section>
+
+    <section class="continue-card" id="continue-card" hidden aria-labelledby="continue-title">
+      <div>
+        <p class="eyebrow">Round in progress</p>
+        <h2 id="continue-title"></h2>
+        <p id="continue-detail"></p>
+      </div>
+      <a class="primary-button" id="continue-link" href="#">Continue round →</a>
+    </section>
+
+    <section aria-labelledby="kingdoms-title">
+      <h2 class="section-title" id="kingdoms-title">Choose your kingdom</h2>
+      <p class="section-subtitle">Find enough missing pieces to restore a kingdom (4 of 5; in the Desert of Secrets 2 of 2), recover its Energy Crystal and unlock the next one. Restore all three to save the realm.</p>
+      <div class="kingdom-grid" id="kingdom-grid" aria-busy="true"></div>
+      <p class="page-error" id="dashboard-error" role="alert"></p>
+    </section>
+
+    <section aria-labelledby="achievements-title">
+      <h2 class="section-title" id="achievements-title">Achievements</h2>
+      <ul class="badge-grid" id="achievement-list"></ul>
+    </section>
+
+    <section aria-labelledby="recent-title">
+      <h2 class="section-title" id="recent-title">Recent rounds</h2>
+      <ul class="recent-list" id="recent-list"></ul>
+      <p class="empty-note" id="recent-empty" hidden>No finished rounds yet. Choose a kingdom to begin!</p>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    Puzzles from the <a href="https://marcconrad.com/uob/banana/doc.php" target="_blank" rel="noopener">Banana API</a>
+    by Marc Conrad, University of Bedfordshire. CIS046-3 Software for Enterprise.
+  </footer>
 </body>
 </html>
