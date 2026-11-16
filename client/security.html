@@ -1,0 +1,80 @@
+<!-- Handles the setup, verification and disabling of two-factor authentication. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security · The Missing Piece</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/security.js"></script>
+</head>
+<body>
+  <header class="site-header wide">
+    <a class="brand" href="/" title="Back to the dashboard">
+      <img src="assets/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>The Missing Piece</h1>
+        <p class="tagline">Every puzzle hides a missing piece.</p>
+      </div>
+    </a>
+    <div class="player-bar" id="player-bar" hidden>
+      <span class="player-chip">Playing as <strong id="player-name"></strong></span>
+      <a class="logout-button" href="/">Dashboard</a>
+      <button type="button" class="logout-button" id="logout-button">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="result-hero" aria-labelledby="security-title">
+      <p class="result-icon" aria-hidden="true">🔐</p>
+      <p class="eyebrow">Your account</p>
+      <h2 id="security-title">Two-factor login</h2>
+      <p>With two-factor login, signing in needs your password <b>and</b> a 6-digit code from an authenticator app on your phone
+         (for example Google Authenticator or Microsoft Authenticator). Someone who learns your password still can't get in.</p>
+      <p class="status-line" id="status-line">Checking…</p>
+    </section>
+
+    <!-- off: start the setup -->
+    <section class="security-card" id="off-card" hidden>
+      <button type="button" class="primary-button" id="start-setup">Turn on two-factor login</button>
+    </section>
+
+    <!-- setting up: show the key, confirm with a code -->
+    <section class="security-card" id="setup-card" hidden>
+      <ol class="setup-steps">
+        <li>Open your authenticator app and choose <b>Add account</b> → <b>Enter a setup key</b>.</li>
+        <li>Account name: <b>The Missing Piece</b>. Key:
+          <code class="setup-key" id="setup-key"></code>
+          <span class="field-note">Type of key: time based. On a phone you can also tap <a id="setup-link" href="#">open in authenticator app</a>.</span></li>
+        <li>Type the 6-digit code the app now shows:</li>
+      </ol>
+      <form id="enable-form" autocomplete="off" class="code-row">
+        <label class="visually-hidden" for="enable-code">6-digit code</label>
+        <input id="enable-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required>
+        <button type="submit" class="primary-button" id="enable-submit">Confirm and turn on</button>
+      </form>
+    </section>
+
+    <!-- on: turn it off -->
+    <section class="security-card" id="on-card" hidden>
+      <p>To turn two-factor login off, enter your password and a current code.</p>
+      <form id="disable-form" autocomplete="off" class="code-row">
+        <label class="visually-hidden" for="disable-password">Password</label>
+        <input id="disable-password" type="password" autocomplete="current-password" placeholder="Password" required>
+        <label class="visually-hidden" for="disable-code">6-digit code</label>
+        <input id="disable-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required>
+        <button type="submit" class="ghost-button" id="disable-submit">Turn off</button>
+      </form>
+    </section>
+
+    <p class="page-error" id="security-error" role="alert"></p>
+  </main>
+
+  <footer class="site-footer">
+    Puzzles from the <a href="https://marcconrad.com/uob/banana/doc.php" target="_blank" rel="noopener">Banana API</a>
+    by Marc Conrad, University of Bedfordshire. CIS046-3 Software for Enterprise.
+  </footer>
+</body>
+</html>
