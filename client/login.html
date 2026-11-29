@@ -42,7 +42,18 @@
         <button type="submit" id="auth-submit">Enter the Kingdom</button>
       </form>
 
-      <p class="auth-switch">
+      <form id="code-form" autocomplete="off" hidden>
+        <p class="field-hint">Two-factor login is on for this account. Open your authenticator app and type the
+          6-digit code for <strong>The Missing Piece</strong>.</p>
+        <label for="code">6-digit code</label>
+        <input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+               autocomplete="one-time-code" required>
+        <p class="auth-error" id="code-error" role="alert"></p>
+        <button type="submit" id="code-submit">Verify code</button>
+        <button type="button" class="link-button" id="code-cancel">Back to password</button>
+      </form>
+
+      <p class="auth-switch" id="auth-switch">
         <span id="switch-text">New explorer?</span>
         <button type="button" class="link-button" id="mode-toggle">Create an account</button>
       </p>

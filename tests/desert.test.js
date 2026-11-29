@@ -254,7 +254,7 @@ test("upgrading a v1.0.0 database (migration 005) keeps rounds and defaults the 
   ).run(sessionId);
 
   migrate(db);
-  assert.equal(db.prepare("PRAGMA user_version").get().user_version, 5);
+  assert.ok(db.prepare("PRAGMA user_version").get().user_version >= 5, "upgraded to at least version 5");
   assert.deepEqual({ ...db.prepare("SELECT score, crystal_bonus FROM game_sessions").get() }, { score: 500, crystal_bonus: 0 });
   assert.equal(db.prepare("SELECT gambled FROM puzzle_attempts").get().gambled, 0);
 });

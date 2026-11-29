@@ -33,6 +33,11 @@ export const api = {
   login: (credentials) => request("/api/auth/login", { method: "POST", body: credentials }),
   logout: () => request("/api/auth/logout", { method: "POST" }),
 
+  loginTwoFactor: (challengeToken, code) => request("/api/auth/login/2fa", { method: "POST", body: { challengeToken, code } }),
+  twoFactorSetup: () => request("/api/auth/2fa/setup", { method: "POST" }),
+  twoFactorEnable: (code) => request("/api/auth/2fa/enable", { method: "POST", body: { code } }),
+  twoFactorDisable: (password, code) => request("/api/auth/2fa/disable", { method: "POST", body: { password, code } }),
+
   kingdoms: () => request("/api/kingdoms"),
   myGames: () => request("/api/players/me/games"),
   myProgress: () => request("/api/players/me/progress"),

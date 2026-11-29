@@ -11,6 +11,9 @@ function toPlayer(row) {
     totalXp: row.total_xp,
     createdAt: row.created_at,
     lastLoginAt: row.last_login_at,
+    totpSecret: row.totp_secret ?? null,
+    totpEnabled: row.totp_enabled === 1,
+    totpLastStep: row.totp_last_step ?? null,
   };
 }
 
@@ -28,6 +31,10 @@ export function createPlayerRepository(db) {
      WHERE id = ?`
   );
 
+  // Two factor login
+  const updateTotp = db.prepare("UPDATE players SET totp_secret = ?, totp_enabled = ?, totp_last_step = ? WHERE id = ?");
+  const updateTotpStep = db.prepare("UPDATE players SET totp_last_step = ? WHERE id = ?");
+
   return {
     create({ username, displayName, passwordHash, createdAt }) {
       const { lastInsertRowid } = insert.run(username, displayName, passwordHash, createdAt);
@@ -41,6 +48,13 @@ export function createPlayerRepository(db) {
     },
     recordLogin(id, at) {
       updateLogin.run(at, id);
+    },
+    setTwoFactor(id, { secret, enabled, lastStep = null }) {
+      updateTotp.run(secret, enabled ? 1 : 0, lastStep, id);
+      return toPlayer(selectById.get(id));
+    },
+    recordTwoFactorStep(id, step) {
+      updateTotpStep.run(step, id);
     },
     addScore(id, points, xp) {
       updateScore.run(points, xp, id);

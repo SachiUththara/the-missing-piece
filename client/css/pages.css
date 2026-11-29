@@ -437,3 +437,83 @@
   color: var(--gold) !important;
   font-weight: 600;
 }
+
+/* ---------- two-factor login, security page ---------- */
+
+.security-card {
+  max-width: 620px;
+  margin: 0 auto 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+
+.security-card[hidden] {
+  display: none;
+}
+
+.status-line {
+  margin-top: 10px !important;
+  font-weight: 600;
+}
+
+.status-line.status-on {
+  color: var(--success) !important;
+}
+
+.setup-steps {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+.setup-key {
+  display: block;
+  margin: 6px 0 2px;
+  padding: 8px 10px;
+  font: 600 1.05rem/1.4 Consolas, monospace;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  background: var(--bg);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.field-note {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.code-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.code-row input {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.code-row input:focus {
+  outline: 2px solid var(--purple);
+  outline-offset: 1px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
