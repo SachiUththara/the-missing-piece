@@ -104,3 +104,14 @@
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* Two-factor login, only one of the two forms is visible at a time. */
+.auth-card form[hidden],
+.auth-switch[hidden] {
+  display: none;
+}
+
+#code-form .link-button {
+  justify-self: center;
+  margin-top: 4px;
+}
