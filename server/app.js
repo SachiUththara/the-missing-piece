@@ -6,6 +6,7 @@ import { config } from "./config.js";
 import { openDatabase } from "./database/connection.js";
 import { createPlayerRepository } from "./repositories/playerRepository.js";
 import { createSessionRepository } from "./repositories/sessionRepository.js";
+import { createLoginChallengeRepository } from "./repositories/loginChallengeRepository.js";
 import { createGameRepository } from "./repositories/gameRepository.js";
 import { createProgressRepository } from "./repositories/progressRepository.js";
 import { createAchievementRepository } from "./repositories/achievementRepository.js";
@@ -46,7 +47,8 @@ export function createApp({
   const games = createGameRepository(db);
   const progress = createProgressRepository(db);
   const progressService = createProgressService({ progress });
-  const authService = createAuthService({ players, sessions, now });
+  const challenges = createLoginChallengeRepository(db);
+  const authService = createAuthService({ players, sessions, challenges, now });
   const puzzleSource = createPuzzleSource({ fetchPuzzle, fetchImage, allowFallback });
   const adaptiveService = createAdaptiveService({ games });
   const achievementService = createAchievementService({ achievements: createAchievementRepository(db), games, progress });
@@ -60,6 +62,7 @@ export function createApp({
     const at = now();
     return {
       expiredSessions: sessions.deleteExpired(at),
+      expiredLoginChallenges: challenges.deleteExpired(at),
       purgedImages: games.purgeOldImages(at - limits.imageRetentionDays * 24 * 60 * 60 * 1000),
     };
   }
@@ -80,6 +83,14 @@ export function createApp({
     now,
   });
 
+  const twoFactorLimit = createRateLimit({
+    limit: 30,
+    windowMs: 10 * 60 * 1000,
+    key: (req) => `2fa:${req.ip}`,
+    message: "Too many code attempts. Please wait a few minutes.",
+    now,
+  });
+
   const app = express();
   app.locals.runMaintenance = runMaintenance;
 
@@ -93,6 +104,7 @@ export function createApp({
 
   app.use("/api", requireJsonForWrites, createAuthenticate(authService));
   app.post("/api/auth/register", registerLimit);
+  app.post("/api/auth/login/2fa", twoFactorLimit);
   app.post(["/api/games/start", "/api/games/:id/next"], puzzleLimit);
   app.use("/api/auth", createAuthRouter(authService));
   app.use("/api/kingdoms", createKingdomRouter(gameService));

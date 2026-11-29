@@ -8,6 +8,8 @@ export const GameEvents = Object.freeze({
   AUTH_SUCCEEDED: "authSucceeded",
   AUTH_FAILED: "authFailed",
   LOGOUT_REQUESTED: "logoutRequested",
+  TWO_FACTOR_REQUIRED: "twoFactorRequired", 
+  TWO_FACTOR_SUBMITTED: "twoFactorSubmitted", 
 
   KINGDOM_SELECTED: "kingdomSelected",
 
