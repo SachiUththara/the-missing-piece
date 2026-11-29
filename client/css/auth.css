@@ -115,3 +115,32 @@
   justify-self: center;
   margin-top: 4px;
 }
+
+/* ---------- login page: kingdom look ---------- */
+
+body {
+  background:
+    linear-gradient(rgba(13, 11, 31, 0.78), rgba(13, 11, 31, 0.92)),
+    url("../assets/kingdoms/enchanted-forest.jpg") center / cover fixed,
+    var(--bg);
+}
+
+.kingdom-line {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.auth-brand img {
+  filter: drop-shadow(0 0 12px rgba(245, 196, 81, 0.55));
+}
+
+.auth-card {
+  background: rgba(31, 26, 74, 0.88);
+  border-color: rgba(245, 196, 81, 0.45);
+  box-shadow:
+    0 0 45px rgba(245, 196, 81, 0.18),
+    0 20px 50px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+}
